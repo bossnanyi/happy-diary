@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 31+：云备份与设备迁移均排除 WebDAV 凭据（密码另以 KeyStore 加密存储）。 -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="happy_data/" />
+        <exclude domain="sharedpref" path="webdav.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="happy_data/" />
+        <exclude domain="sharedpref" path="webdav.xml" />
+    </device-transfer>
+</data-extraction-rules>
