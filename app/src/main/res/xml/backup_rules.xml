@@ -2,5 +2,6 @@
 <!-- API 30 及以下 Auto Backup：备份习惯数据，排除含 WebDAV 凭据的偏好。 -->
 <full-backup-content>
     <include domain="file" path="happy_data/" />
+    <include domain="sharedpref" path="." />
     <exclude domain="sharedpref" path="webdav.xml" />
 </full-backup-content>

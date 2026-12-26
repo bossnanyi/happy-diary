@@ -59,19 +59,24 @@ class WebDavManager(private val storage: JsonStorage) {
             .header("Authorization", Credentials.basic(config.username.trim(), config.password))
 
     /** 逐级 MKCOL 建目录；405/301 视为已存在。坚果云要求目录预先存在时给出明确提示。 */
-    private fun ensureFolder(config: WebDavConfig, fileUrl: HttpUrl) {
-        val segments = fileUrl.pathSegments.dropLast(1)
-        var url = fileUrl.newBuilder().encodedPath("/").build()
+    /**
+     * 只对用户填写的备份目录逐级 MKCOL。服务器地址自带的路径（如坚果云的 /dav）
+     * 原样保留，绝不能对它发 MKCOL——坚果云会回 403，曾被误判成密码错误（v4.1 修复）。
+     */
+    private fun ensureFolder(config: WebDavConfig) {
+        val base = config.serverUrl.trim().ifBlank { "https://dav.jianguoyun.com/dav/" }
+            .toHttpUrlOrNull() ?: return
+        val segments = config.folder.trim().trim('/').split('/').filter { it.isNotBlank() }
+        if (segments.isEmpty()) return
+        var url = base
         for (segment in segments) {
-            if (segment.isEmpty()) continue
             url = url.newBuilder().addPathSegment(segment).build()
             val code = runCatching {
                 client.newCall(request(config, url).method("MKCOL", null).build())
                     .execute().use { it.code }
             }.getOrDefault(-1)
-            if (code == 401 || code == 403) {
-                throw IOException("账号或应用密码不正确（HTTP $code），或该目录无写入权限")
-            }
+            if (code == 401) throw IOException("账号或应用密码不正确（HTTP 401）")
+            // 201=创建成功；200/405=已存在；其它交给 PUT 报真实错误
         }
     }
 
@@ -80,7 +85,7 @@ class WebDavManager(private val storage: JsonStorage) {
             val url = targetUrl(config)
             val data = storage.snapshot()
             val json = BackupCodec.encode(data)
-            ensureFolder(config, url)
+            ensureFolder(config)
             client.newCall(
                 request(config, url)
                     .header("Content-Type", "application/json; charset=utf-8")

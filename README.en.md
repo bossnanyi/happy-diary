@@ -4,7 +4,7 @@
 
 A **local-first, ad-free, account-free** Android habit tracker and shift-work calendar, built with Kotlin + Jetpack Compose + Material 3. Fresh mint-green design with dark mode and optional Material You dynamic color.
 
-It started as the author's personal tool: daily habit check-ins plus automatic shift calculation on a "four weeks day shift / four weeks night shift" rotation. Version 4.0 is a full rewrite inspired by open-source habit apps such as Loop Habit Tracker, Habo, and Grit (design ideas only, no copied code).
+It started as the author's personal tool: daily habit check-ins plus automatic shift calculation on a "four weeks day shift / four weeks night shift" rotation. Current version: **v4.1**. Version 4.0 was a full rewrite inspired by open-source habit apps such as Loop Habit Tracker, Habo, and Grit (design ideas only, no copied code).
 
 ## Features
 
@@ -51,6 +51,11 @@ Or simply open the project in Android Studio.
 - Habits, records, and check-ins are stored in the app-private `happy_data/` directory
 - WebDAV credentials are encrypted and excluded from Android Auto Backup
 - Exports go through the system file picker to a location you choose
+
+## Changelog
+
+- **v4.1** (2026-12-26): Fixed WebDAV backup failing with HTTP 403 (folder creation no longer sends MKCOL to the server's built-in path such as Nutstore's `/dav`; only 401 is treated as a wrong password); fixed release builds (disabled AGP 9 resource optimizations that produced empty APKs on ARM); fixed backup-rules lint errors. Data format fully compatible with earlier versions.
+- **v4.0**: Full rewrite — Today screen, dark mode / dynamic color, adaptive navigation, instant saving, habit editing & sorting, stats heatmap, hardened storage, reworked WebDAV with encrypted password, unit tests.
 
 ## License
 

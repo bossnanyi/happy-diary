@@ -3,10 +3,12 @@
 <data-extraction-rules>
     <cloud-backup>
         <include domain="file" path="happy_data/" />
+        <include domain="sharedpref" path="." />
         <exclude domain="sharedpref" path="webdav.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="happy_data/" />
+        <include domain="sharedpref" path="." />
         <exclude domain="sharedpref" path="webdav.xml" />
     </device-transfer>
 </data-extraction-rules>

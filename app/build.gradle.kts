@@ -13,8 +13,8 @@ android {
         // 代码使用 java.time；API 24/25 无该 API 且旧版未做 desugaring，故 v4.0 起 minSdk=26。
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "4.0"
+        versionCode = 29
+        versionName = "4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
@@ -23,7 +23,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            isShrinkResources = true
+            isShrinkResources = false // AGP9 资源优化在 ARM 环境产出空壳包，见 gradle.properties
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
